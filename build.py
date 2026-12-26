@@ -56,6 +56,10 @@ patch("case 'pg-export':\n        pgExport();\n        break;",
 patch("else if (age > 24) problems.push('Older than 24h');",
       "else if (age > (r.source === 'open-prices' ? 24 * 365 : 24)) problems.push(r.source === 'open-prices' ? 'Older than 1 year' : 'Older than 24h');",
       "age-aware stale check for real feed")
+
+patch("req.onerror = req.onblocked = () => reject(Error('Storage unavailable'));",
+      "req.onerror = req.onblocked = () => reject(Error('Storage unavailable')); setTimeout(() => reject(Error('Storage timed out')), 2500);",
+      "storage open timeout fallback")
 patch("</style>", css + "</style>", "css")
 patch("function render() {", js + "\nfunction render() {", "guardrails engine")
 patch("<title>Priceboard · Competitor pricing intelligence</title>",

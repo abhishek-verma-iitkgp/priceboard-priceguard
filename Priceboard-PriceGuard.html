@@ -3522,7 +3522,7 @@ function openCache() {
   return new Promise((resolve, reject) => {
     const req = indexedDB.open('PriceboardOffline', 1);
     req.onupgradeneeded = () => req.result.createObjectStore('workspaces');
-    req.onerror = req.onblocked = () => reject(Error('Storage unavailable'));
+    req.onerror = req.onblocked = () => reject(Error('Storage unavailable')); setTimeout(() => reject(Error('Storage timed out')), 2500);
     req.onsuccess = () => resolve(req.result);
   });
 }
