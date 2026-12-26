@@ -60,6 +60,10 @@ patch("else if (age > 24) problems.push('Older than 24h');",
 patch("req.onerror = req.onblocked = () => reject(Error('Storage unavailable'));",
       "req.onerror = req.onblocked = () => reject(Error('Storage unavailable')); setTimeout(() => reject(Error('Storage timed out')), 2500);",
       "storage open timeout fallback")
+
+patch("const v = await readState();",
+      "const v = await Promise.race([readState(), new Promise(r => setTimeout(() => { backend = 'session'; r(null); }, 3000))]);",
+      "state load hard timeout")
 patch("</style>", css + "</style>", "css")
 patch("function render() {", js + "\nfunction render() {", "guardrails engine")
 patch("<title>Priceboard · Competitor pricing intelligence</title>",

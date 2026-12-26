@@ -3944,7 +3944,7 @@ async function start() {
   document.body.append(gapEl);
   if (gapEl.scrollHeight === 0) document.body.classList.add('nogap');
   gapEl.remove();
-  const v = await readState();
+  const v = await Promise.race([readState(), new Promise(r => setTimeout(() => { backend = 'session'; r(null); }, 3000))]);
   const data = typeof v === 'string' ? JSON.parse(v) : v;
   db = {
     saved: [],
