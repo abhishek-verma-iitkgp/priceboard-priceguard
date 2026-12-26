@@ -1,0 +1,17 @@
+{
+  "source": "Open Prices by Open Food Facts",
+  "api": "https://prices.openfoodfacts.org/api/v1/prices?currency=INR",
+  "licence": "Open Database License (ODbL); attribution: Open Food Facts / Open Prices contributors",
+  "fetched_at_utc": "2026-12-25T19:07:19.722506+00:00",
+  "raw_sha256": "3f68806e28293a34a41c3cddea3a1adefae9aebc9493a21c2a16a08c3b08d04f",
+  "benchmark_note": "your_price = median observed market price per barcode (benchmark, not an own-store price)",
+  "fetched": 535,
+  "usable_rows": 508,
+  "skipped_no_name_or_price": 27,
+  "distinct_products": 486,
+  "products_with_2plus_observations": 42,
+  "date_range": [
+    "2023-11-23",
+    "2026-12-22"
+  ]
+}
